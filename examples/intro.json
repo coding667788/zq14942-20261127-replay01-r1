@@ -1,0 +1,35 @@
+{
+  "case_id": "intro-A-who",
+  "title": "Three follow-up batches: A/d are known; exclusions leave z",
+  "batches": [
+    {"id": "first", "codenames": ["A", "B", "C"]},
+    {"id": "second", "codenames": ["d", "e", "f"]},
+    {"id": "third", "codenames": ["x", "y", "z"]}
+  ],
+  "base_evidence": [
+    {"id": "e1", "type": "same", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "second", "codename": "d"}},
+    {"id": "e2", "type": "different", "a": {"batch": "second", "codename": "d"}, "b": {"batch": "third", "codename": "x"}},
+    {"id": "e3", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "third", "codename": "y"}}
+  ],
+  "cards": [
+    {
+      "id": "a",
+      "utility": 10,
+      "evidence": [
+        {"id": "e4", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "third", "codename": "z"}}
+      ]
+    },
+    {
+      "id": "b",
+      "utility": 3,
+      "evidence": [
+        {"id": "e5", "type": "different", "a": {"batch": "first", "codename": "B"}, "b": {"batch": "second", "codename": "f"}}
+      ]
+    }
+  ],
+  "queries": [
+    {"id": "q_A_to_third_k1", "source": {"batch": "first", "codename": "A"}, "target_batch": "third", "k": 1},
+    {"id": "q_A_to_third_k2", "source": {"batch": "first", "codename": "A"}, "target_batch": "third", "k": 2},
+    {"id": "q_B_to_second_k2", "source": {"batch": "first", "codename": "B"}, "target_batch": "second", "k": 2}
+  ]
+}

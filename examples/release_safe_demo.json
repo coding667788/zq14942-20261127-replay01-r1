@@ -1,0 +1,31 @@
+{
+  "request_id": "safe-demo-0001",
+  "expected_revision": 0,
+  "case": {
+    "case_id": "safe-single-party",
+    "batches": [
+      {"id": "first", "codenames": ["A", "B", "C"]},
+      {"id": "second", "codenames": ["x", "y", "z"]}
+    ],
+    "base_evidence": [],
+    "cards": [
+      {
+        "id": "not_x",
+        "utility": 4,
+        "evidence": [
+          {"id": "ev_not_x", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "second", "codename": "x"}}
+        ]
+      }
+    ],
+    "queries": [
+      {"id": "qA", "source": {"batch": "first", "codename": "A"}, "target_batch": "second", "k": 2}
+    ]
+  },
+  "parties": ["alpha"],
+  "alliances": [
+    {"id": "privacy_team", "members": ["alpha"], "query_id": "qA"}
+  ],
+  "grants": [
+    {"party": "alpha", "card": "not_x"}
+  ]
+}

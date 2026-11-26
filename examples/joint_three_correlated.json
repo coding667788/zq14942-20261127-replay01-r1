@@ -1,0 +1,37 @@
+{
+  "request_id": "joint-three-correlated-k3",
+  "expected_revision": 0,
+  "case": {
+    "case_id": "three-individual-two-identities-correlated",
+    "batches": [
+      {"id": "first", "codenames": ["A", "B", "C"]},
+      {"id": "second", "codenames": ["x", "y", "z"]}
+    ],
+    "base_evidence": [
+      {"id": "dA", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "second", "codename": "x"}},
+      {"id": "dB", "type": "different", "a": {"batch": "first", "codename": "B"}, "b": {"batch": "second", "codename": "y"}},
+      {"id": "dC", "type": "different", "a": {"batch": "first", "codename": "C"}, "b": {"batch": "second", "codename": "z"}}
+    ],
+    "cards": [],
+    "queries": [
+      {"id": "qA", "source": {"batch": "first", "codename": "A"}, "target_batch": "second", "k": 2},
+      {"id": "qB", "source": {"batch": "first", "codename": "B"}, "target_batch": "second", "k": 2},
+      {"id": "qC", "source": {"batch": "first", "codename": "C"}, "target_batch": "second", "k": 2}
+    ]
+  },
+  "parties": ["analysis_room"],
+  "alliances": [
+    {"id": "all_three", "members": ["analysis_room"], "query_ids": ["qA", "qB", "qC"]}
+  ],
+  "joint_query": {
+    "id": "joint_ABC",
+    "sources": [
+      {"batch": "first", "codename": "A"},
+      {"batch": "first", "codename": "B"},
+      {"batch": "first", "codename": "C"}
+    ],
+    "target_batch": "second",
+    "k": 3
+  },
+  "grants": []
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "five-batch-tight-regression",
+  "title": "Five batches, n=3, tightly constrained but still consistent",
+  "batches": [
+    {"id": "b1", "codenames": ["A", "B", "C"]},
+    {"id": "b2", "codenames": ["d", "e", "f"]},
+    {"id": "b3", "codenames": ["x", "y", "z"]},
+    {"id": "b4", "codenames": ["p", "q", "r"]},
+    {"id": "b5", "codenames": ["m", "n", "o"]}
+  ],
+  "base_evidence": [
+    {"id": "e01", "type": "same", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b2", "codename": "d"}},
+    {"id": "e02", "type": "different", "a": {"batch": "b2", "codename": "d"}, "b": {"batch": "b3", "codename": "x"}},
+    {"id": "e03", "type": "different", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b3", "codename": "y"}},
+    {"id": "e04", "type": "same", "a": {"batch": "b1", "codename": "B"}, "b": {"batch": "b2", "codename": "e"}},
+    {"id": "e05", "type": "same", "a": {"batch": "b1", "codename": "C"}, "b": {"batch": "b2", "codename": "f"}},
+    {"id": "e06", "type": "same", "a": {"batch": "b1", "codename": "B"}, "b": {"batch": "b3", "codename": "x"}},
+    {"id": "e07", "type": "same", "a": {"batch": "b1", "codename": "C"}, "b": {"batch": "b4", "codename": "p"}},
+    {"id": "e08", "type": "same", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b4", "codename": "q"}},
+    {"id": "e09", "type": "same", "a": {"batch": "b1", "codename": "B"}, "b": {"batch": "b5", "codename": "n"}},
+    {"id": "e10", "type": "same", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b5", "codename": "m"}},
+    {
+      "id": "e11",
+      "type": "quota",
+      "x": {"batch": "b3", "codenames": ["x", "y"]},
+      "y": {"batch": "b4", "codenames": ["p", "r"]},
+      "lo": 2,
+      "hi": 2
+    },
+    {
+      "id": "e12",
+      "type": "quota",
+      "x": {"batch": "b2", "codenames": ["e", "f"]},
+      "y": {"batch": "b5", "codenames": ["n", "o"]},
+      "lo": 2,
+      "hi": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "redundant_same",
+      "utility": 4,
+      "evidence": [
+        {"id": "c01", "type": "same", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b3", "codename": "z"}}
+      ]
+    },
+    {
+      "id": "redundant_quota",
+      "utility": 5,
+      "evidence": [
+        {
+          "id": "c02",
+          "type": "quota",
+          "x": {"batch": "b1", "codenames": ["A", "B"]},
+          "y": {"batch": "b2", "codenames": ["d", "e"]},
+          "lo": 2,
+          "hi": 2
+        }
+      ]
+    },
+    {
+      "id": "too_far",
+      "utility": 100,
+      "evidence": [
+        {"id": "c03", "type": "different", "a": {"batch": "b1", "codename": "A"}, "b": {"batch": "b3", "codename": "z"}}
+      ]
+    }
+  ],
+  "queries": [
+    {"id": "q_A_b3", "source": {"batch": "b1", "codename": "A"}, "target_batch": "b3", "k": 1},
+    {"id": "q_B_b4", "source": {"batch": "b1", "codename": "B"}, "target_batch": "b4", "k": 1},
+    {"id": "q_C_b5", "source": {"batch": "b1", "codename": "C"}, "target_batch": "b5", "k": 1},
+    {"id": "q_d_b5", "source": {"batch": "b2", "codename": "d"}, "target_batch": "b5", "k": 1}
+  ]
+}

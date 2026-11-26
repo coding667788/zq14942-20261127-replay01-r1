@@ -1,0 +1,15 @@
+{
+  "case_file": "two_party_exposure.json",
+  "_comment": "For plan-release only: both clues are already permanently seen. A real SQLite ledger would only contain this state if inherited from before the current alliance policy; release rechecks and refuses any new batch while unsafe.",
+  "parties": ["alpha", "beta"],
+  "alliances": [
+    {"id": "alpha_only", "members": ["alpha"], "query_id": "qA"},
+    {"id": "beta_only", "members": ["beta"], "query_id": "qA"},
+    {"id": "allowed_coalition", "members": ["alpha", "beta"], "query_id": "qA"}
+  ],
+  "existing_edges": [
+    {"party": "alpha", "card": "not_x"},
+    {"party": "beta", "card": "not_y"}
+  ],
+  "candidate_pairs": []
+}

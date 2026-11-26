@@ -1,0 +1,41 @@
+{
+  "request_id": "two-party-exposure",
+  "expected_revision": 0,
+  "case": {
+    "case_id": "separate-clues",
+    "batches": [
+      {"id": "first", "codenames": ["A", "B", "C"]},
+      {"id": "second", "codenames": ["x", "y", "z"]}
+    ],
+    "base_evidence": [],
+    "cards": [
+      {
+        "id": "not_x",
+        "utility": 4,
+        "evidence": [
+          {"id": "ev_not_x", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "second", "codename": "x"}}
+        ]
+      },
+      {
+        "id": "not_y",
+        "utility": 4,
+        "evidence": [
+          {"id": "ev_not_y", "type": "different", "a": {"batch": "first", "codename": "A"}, "b": {"batch": "second", "codename": "y"}}
+        ]
+      }
+    ],
+    "queries": [
+      {"id": "qA", "source": {"batch": "first", "codename": "A"}, "target_batch": "second", "k": 2}
+    ]
+  },
+  "parties": ["alpha", "beta"],
+  "alliances": [
+    {"id": "alpha_only", "members": ["alpha"], "query_id": "qA"},
+    {"id": "beta_only", "members": ["beta"], "query_id": "qA"},
+    {"id": "allowed_coalition", "members": ["alpha", "beta"], "query_id": "qA"}
+  ],
+  "grants": [
+    {"party": "alpha", "card": "not_x"},
+    {"party": "beta", "card": "not_y"}
+  ]
+}

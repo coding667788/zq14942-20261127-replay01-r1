@@ -1,0 +1,28 @@
+{
+  "request_id": "joint-derangement-threshold-3",
+  "expected_revision": 0,
+  "case": {
+    "case_id": "two-by-two-no-evidence",
+    "batches": [
+      {"id": "first", "codenames": ["A", "B"]},
+      {"id": "second", "codenames": ["x", "y"]}
+    ],
+    "base_evidence": [],
+    "cards": [],
+    "queries": []
+  },
+  "parties": ["office"],
+  "alliances": [
+    {"id": "office_alliance", "members": ["office"], "queries": []}
+  ],
+  "joint_query": {
+    "id": "joint_AB",
+    "sources": [
+      {"batch": "first", "codename": "A"},
+      {"batch": "first", "codename": "B"}
+    ],
+    "target_batch": "second",
+    "k": 3
+  },
+  "grants": []
+}
